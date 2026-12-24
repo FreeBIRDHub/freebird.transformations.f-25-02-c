@@ -1,0 +1,380 @@
+ROUTINE_ID,DOCUMENT_URL,ROUTINE_TYPE,MAINTENANCE_AGENCY_ID,NAME,CODE,DESCRIPTION,ALGORITHM,ANNEX,VALID_FROM,VALID_TO
+R_F_25.02.c,,GEN,FREEBIRD,R_F_25.02.c,R_F_25.02.c,Generating F_25.02.c - Collateral obtained by taking possession other than collateral classified as Property Plant and Equipment (PP&E): Type of collateral obtained (III),"Update TableCube
+set
+NN_FNNCL_ASST_TYP = NN_FNNCL_ASST_TYP,
+CLLTRL_OBTND_TKNG_PSSSSN = CLLTRL_OBTND_TKNG_PSSSSN,
+UNDR_CNSTRCTN_INDCTR = UNDR_CNSTRCTN_INDCTR,
+INVSTMNT_PRPRTY_TKN_PSSSSN_TYP = INVSTMNT_PRPRTY_TKN_PSSSSN_TYP,
+PLNNNG_PRMSSN_INDCTR = PLNNNG_PRMSSN_INDCTR,
+TYP_ACCNTNG_ITM = TYP_ACCNTNG_ITM,
+GRSS_CRRYNG_AMNT_INTL_RCGNTN = GRSS_CRRYNG_AMNT_INTL_RCGNTN,
+HLD_SL_INDCTR = HLD_SL_INDCTR,
+CRRYNG_AMNT = CRRYNG_AMNT;",,2026-03-01,9999-12-31
+R_F_25.02.c_ALL,,GEN,FREEBIRD,R_F_25.02.c_ALL,R_F_25.02.c_ALL,Generating common rules for F_25.02.c - Collateral obtained by taking possession other than collateral classified as Property Plant and Equipment (PP&E): Type of collateral obtained (III),"Select * -- Template 25.02 shall be reported by institutions that exceed the relevant threshold specified in Commission Implementing Regulation (EU) 2024/3117
+where
+FNRP_RPRTNG_SCHM = FNRP_RPRTNG_SCHM_1;",,2026-03-01,9999-12-31
+R_F_25.02.c_C0150,,GEN,FREEBIRD,R_F_25.02.c_C0150,R_F_25.02.c_C0150,Generating F_25.02.c - Collateral obtained by taking possession other than collateral classified as Property Plant and Equipment (PP&E): Of which:  Non-current assets held-for-sale: Value at initial recognition,"Update DataPointCube
+set
+GRSS_CRRYNG_AMNT_INTL_RCGNTN = GRSS_CRRYNG_AMNT_INTL_RCGNTN,
+HLD_SL_INDCTR = HLD_SL_INDCTR_1
+where
+GRSS_CRRYNG_AMNT_INTL_RCGNTN > 0
+and HLD_SL_INDCTR = HLD_SL_INDCTR_1;",,2026-03-01,9999-12-31
+R_F_25.02.c_C0160,,GEN,FREEBIRD,R_F_25.02.c_C0160,R_F_25.02.c_C0160,Generating F_25.02.c - Collateral obtained by taking possession other than collateral classified as Property Plant and Equipment (PP&E): Of which:  Non-current assets held-for-sale: Carrying amount,"Update DataPointCube
+set
+CRRYNG_AMNT = CRRYNG_AMNT,
+HLD_SL_INDCTR = HLD_SL_INDCTR_1
+where
+CRRYNG_AMNT > 0
+and HLD_SL_INDCTR = HLD_SL_INDCTR_1;",,2026-03-01,9999-12-31
+R_F_25.02.c_R0010,,GEN,FREEBIRD,R_F_25.02.c_R0010,R_F_25.02.c_R0010,Generating F_25.02.c - Residential immovable property,"Update DataPointCube
+set
+NN_FNNCL_ASST_TYP  = TYP_ACCNTNG_ITM_62,
+CLLTRL_OBTND_TKNG_PSSSSN = CLLTRL_OBTND_TKNG_PSSSSN_1 
+where
+INVSTMNT_PRPRTY_TKN_PSSSSN_TYP = INVSTMNT_PRPRTY_TYP_2;",,2026-03-01,9999-12-31
+R_F_25.02.c_R0020,,GEN,FREEBIRD,R_F_25.02.c_R0020,R_F_25.02.c_R0020,Generating F_25.02.c - Residential immovable property: Of which: under construction / development,"Update DataPointCube
+set
+NN_FNNCL_ASST_TYP  = TYP_ACCNTNG_ITM_62,
+CLLTRL_OBTND_TKNG_PSSSSN = CLLTRL_OBTND_TKNG_PSSSSN_1,
+UNDR_CNSTRCTN_INDCTR = UNDR_CNSTRCTN_INDCTR_1
+where
+INVSTMNT_PRPRTY_TKN_PSSSSN_TYP = INVSTMNT_PRPRTY_TYP_2
+and UNDR_CNSTRCTN_INDCTR = UNDR_CNSTRCTN_INDCTR_1;",,2026-03-01,9999-12-31
+R_F_25.02.c_R0030,,GEN,FREEBIRD,R_F_25.02.c_R0030,R_F_25.02.c_R0030,Generating F_25.02.c - Commercial immovable property,"Update DataPointCube
+set
+NN_FNNCL_ASST_TYP = TYP_ACCNTNG_ITM_63,
+CLLTRL_OBTND_TKNG_PSSSSN = CLLTRL_OBTND_TKNG_PSSSSN_1 
+where
+INVSTMNT_PRPRTY_TKN_PSSSSN_TYP in (INVSTMNT_PRPRTY_TYP_31, INVSTMNT_PRPRTY_TYP_32);",,2026-03-01,9999-12-31
+R_F_25.02.c_R0040,,GEN,FREEBIRD,R_F_25.02.c_R0040,R_F_25.02.c_R0040,Generating F_25.02.c - Commercial immovable property: Of which: under construction / development,"Update DataPointCube
+set
+NN_FNNCL_ASST_TYP = TYP_ACCNTNG_ITM_63,
+CLLTRL_OBTND_TKNG_PSSSSN = CLLTRL_OBTND_TKNG_PSSSSN_1,
+UNDR_CNSTRCTN_INDCTR = UNDR_CNSTRCTN_INDCTR_1
+where
+INVSTMNT_PRPRTY_TKN_PSSSSN_TYP in (INVSTMNT_PRPRTY_TYP_31, INVSTMNT_PRPRTY_TYP_32)
+and UNDR_CNSTRCTN_INDCTR = UNDR_CNSTRCTN_INDCTR_1;",,2026-03-01,9999-12-31
+R_F_25.02.c_R0050,,GEN,FREEBIRD,R_F_25.02.c_R0050,R_F_25.02.c_R0050,Generating F_25.02.c - Commercial immovable property: Of which: Land related to commercial real estate corporations (excluding agricultural land),"SUM(R0060,R0070)",,2026-03-01,9999-12-31
+R_F_25.02.c_R0060,,GEN,FREEBIRD,R_F_25.02.c_R0060,R_F_25.02.c_R0060,Generating F_25.02.c - Commercial immovable property: Of which: Land related to commercial real estate corporations (excluding agricultural land): Of which: Land with planning permission for development,"Update DataPointCube
+set
+NN_FNNCL_ASST_TYP = TYP_ACCNTNG_ITM_63,
+CLLTRL_OBTND_TKNG_PSSSSN = CLLTRL_OBTND_TKNG_PSSSSN_1,
+INVSTMNT_PRPRTY_TKN_PSSSSN_TYP = INVSTMNT_PRPRTY_TYP_31,
+PLNNNG_PRMSSN_INDCTR = PLNNNG_PRMSSN_INDCTR_1
+where
+INVSTMNT_PRPRTY_TKN_PSSSSN_TYP = INVSTMNT_PRPRTY_TYP_31
+and PLNNNG_PRMSSN_INDCTR = PLNNNG_PRMSSN_INDCTR_1;",,2026-03-01,9999-12-31
+R_F_25.02.c_R0070,,GEN,FREEBIRD,R_F_25.02.c_R0070,R_F_25.02.c_R0070,Generating F_25.02.c - Commercial immovable property: Of which: Land related to commercial real estate corporations (excluding agricultural land): Of which: Land without planning permission for development,"Update DataPointCube
+set
+NN_FNNCL_ASST_TYP = TYP_ACCNTNG_ITM_63,
+CLLTRL_OBTND_TKNG_PSSSSN = CLLTRL_OBTND_TKNG_PSSSSN_1,
+INVSTMNT_PRPRTY_TKN_PSSSSN_TYP = INVSTMNT_PRPRTY_TYP_31,
+PLNNNG_PRMSSN_INDCTR = PLNNNG_PRMSSN_INDCTR_2
+where
+INVSTMNT_PRPRTY_TKN_PSSSSN_TYP = INVSTMNT_PRPRTY_TYP_31
+and PLNNNG_PRMSSN_INDCTR = PLNNNG_PRMSSN_INDCTR_2;",,2026-03-01,9999-12-31
+R_F_25.02.c_R0080,,GEN,FREEBIRD,R_F_25.02.c_R0080,R_F_25.02.c_R0080,Generating F_25.02.c - Movable property,"Update DataPointCube
+set
+NN_FNNCL_ASST_TYP = TYP_ACCNTNG_ITM_64,
+CLLTRL_OBTND_TKNG_PSSSSN = CLLTRL_OBTND_TKNG_PSSSSN_1 
+where
+INVSTMNT_PRPRTY_TKN_PSSSSN_TYP = INVSTMNT_PRPRTY_TYP_1;",,2026-03-01,9999-12-31
+R_F_25.02.c_R0090,,GEN,FREEBIRD,R_F_25.02.c_R0090,R_F_25.02.c_R0090,Generating F_25.02.c - Equity and debt securities,"Update DataPointCube
+set
+TYP_ACCNTNG_ITM = TYP_ACCNTNG_ITM_65,
+CLLTRL_OBTND_TKNG_PSSSSN = CLLTRL_OBTND_TKNG_PSSSSN_1 
+where
+(INSTRMNT_TYP_PRDCT = TYP_INSTRMNT_2
+and
+BLNC_SHT_RCGNSD_FNNCL_ASST_INSTRMNT_TKN_PSSSSN_TYP = ABSTRCT_INSTRMNT_RL_TYP_50)
+or
+(
+SCRTY_EXCHNG_TRDBL_DRVTV_TYP in (SCRTY_EXCHNG_TRDBL_DRVTV_TYP_6, SCRTY_EXCHNG_TRDBL_DRVTV_TYP_11, SCRTY_EXCHNG_TRDBL_DRVTV_TYP_14, SCRTY_EXCHNG_TRDBL_DRVTV_TYP_13, SCRTY_EXCHNG_TRDBL_DRVTV_TYP_5)
+and
+SCRTY_PSTN_BLNC_SHT_RCGNSD_TYP = SCRTY_PSTN_BLNC_SHT_RCGNSD_TYP_1
+);",,2026-03-01,9999-12-31
+R_F_25.02.c_R0100,,GEN,FREEBIRD,R_F_25.02.c_R0100,R_F_25.02.c_R0100,Generating F_25.02.c - Other,"Update DataPointCube
+set
+TYP_ACCNTNG_ITM = TYP_ACCNTNG_ITM_1201,
+CLLTRL_OBTND_TKNG_PSSSSN = CLLTRL_OBTND_TKNG_PSSSSN_1 
+where
+INVSTMNT_PRPRTY_TKN_PSSSSN_TYP = INVSTMNT_PRPRTY_TYP_4
+or
+(INSTRMNT_TYP_PRDCT in (TYP_INSTRMNT_511, TYP_INSTRMNT_512, TYP_INSTRMNT_522, TYP_INSTRMNT_1202, TYP_INSTRMNT_1022, TYP_INSTRMNT_1023,TYP_INSTRMNT_140, TYP_INSTRMNT_51)
+and
+BLNC_SHT_RCGNSD_FNNCL_ASST_INSTRMNT_TKN_PSSSSN_TYP = ABSTRCT_INSTRMNT_RL_TYP_50 );",,2026-03-01,9999-12-31
+R_F_25.02.c_R0110,,GEN,FREEBIRD,R_F_25.02.c_R0110,R_F_25.02.c_R0110,Generating F_25.02.c - Total,"Update DataPointCube -- The following algorithm corresponds to SUM(R0010, R0030, R0080, R0090, R0100)
+set
+TYP_ACCNTNG_ITM  = TYP_ACCNTNG_ITM_36,
+CLLTRL_OBTND_TKNG_PSSSSN = CLLTRL_OBTND_TKNG_PSSSSN_1 
+where
+INVSTMNT_PRPRTY_TKN_PSSSSN_TYP in (INVSTMNT_PRPRTY_TYP_31, INVSTMNT_PRPRTY_TYP_32, INVSTMNT_PRPRTY_TYP_2, INVSTMNT_PRPRTY_TYP_1, INVSTMNT_PRPRTY_TYP_4)
+or
+(INSTRMNT_TYP_PRDCT in (TYP_INSTRMNT_511, TYP_INSTRMNT_512, TYP_INSTRMNT_522, TYP_INSTRMNT_1202, TYP_INSTRMNT_1022, TYP_INSTRMNT_1023,TYP_INSTRMNT_140, TYP_INSTRMNT_51, TYP_INSTRMNT_2)
+and
+BLNC_SHT_RCGNSD_FNNCL_ASST_INSTRMNT_TKN_PSSSSN_TYP = ABSTRCT_INSTRMNT_RL_TYP_50)
+or
+(
+SCRTY_EXCHNG_TRDBL_DRVTV_TYP in (SCRTY_EXCHNG_TRDBL_DRVTV_TYP_6, SCRTY_EXCHNG_TRDBL_DRVTV_TYP_11, SCRTY_EXCHNG_TRDBL_DRVTV_TYP_14, SCRTY_EXCHNG_TRDBL_DRVTV_TYP_13, SCRTY_EXCHNG_TRDBL_DRVTV_TYP_5)
+and
+SCRTY_PSTN_BLNC_SHT_RCGNSD_TYP = SCRTY_PSTN_BLNC_SHT_RCGNSD_TYP_1
+);",,2026-03-01,9999-12-31
+BIRD_EX_VALUE__F_25.02.c_OL__TYP_ACCNTNG_ITM_62_INVSTMNT_PRPRTY_TKN_PSSSSN__HLD_SL_INDCTR,,GEN,FREEBIRD,Populate Held for sale indicator (HLD_SL_INDCTR) for the TYP_ACCNTNG_ITM_62_INVSTMNT_PRPRTY_TKN_PSSSSN slice in report F 25.02.c,HLD_SL_INDCTR,Populate Held for sale indicator (HLD_SL_INDCTR) for the TYP_ACCNTNG_ITM_62_INVSTMNT_PRPRTY_TKN_PSSSSN slice in report F 25.02.c,"	@lineage(dependencies={""INVSTMNT_PRPRTY_TKN_PSSSSN.HLD_SL_INDCTR""})
+	def HLD_SL_INDCTR(self):
+		return self.INVSTMNT_PRPRTY_TKN_PSSSSN.HLD_SL_INDCTR
+",,,
+BIRD_EX_VALUE__F_25.02.c_OL__TYP_ACCNTNG_ITM_62_INVSTMNT_PRPRTY_TKN_PSSSSN__GRSS_CRRYNG_AMNT_INTL_RCGNTN,,GEN,FREEBIRD,Populate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for the TYP_ACCNTNG_ITM_62_INVSTMNT_PRPRTY_TKN_PSSSSN slice in report F 25.02.c,GRSS_CRRYNG_AMNT_INTL_RCGNTN,Populate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for the TYP_ACCNTNG_ITM_62_INVSTMNT_PRPRTY_TKN_PSSSSN slice in report F 25.02.c,"	@lineage(dependencies={""INVSTMNT_PRPRTY_TKN_PSSSSN.GRSS_CRRYNG_AMNT_INTL_RCGNTN""})
+	def GRSS_CRRYNG_AMNT_INTL_RCGNTN(self):
+		return self.INVSTMNT_PRPRTY_TKN_PSSSSN.GRSS_CRRYNG_AMNT_INTL_RCGNTN
+",,,
+BIRD_EX_VALUE__F_25.02.c_OL__TYP_ACCNTNG_ITM_62_INVSTMNT_PRPRTY_TKN_PSSSSN__UNDR_CNSTRCTN_INDCTR,,GEN,FREEBIRD,Populate Under construction or development indicator (UNDR_CNSTRCTN_INDCTR) for the TYP_ACCNTNG_ITM_62_INVSTMNT_PRPRTY_TKN_PSSSSN slice in report F 25.02.c,UNDR_CNSTRCTN_INDCTR,Populate Under construction or development indicator (UNDR_CNSTRCTN_INDCTR) for the TYP_ACCNTNG_ITM_62_INVSTMNT_PRPRTY_TKN_PSSSSN slice in report F 25.02.c,"	@lineage(dependencies={""INVSTMNT_PRPRTY_TKN_PSSSSN.UNDR_CNSTRCTN_INDCTR""})
+	def UNDR_CNSTRCTN_INDCTR(self):
+		return self.INVSTMNT_PRPRTY_TKN_PSSSSN.UNDR_CNSTRCTN_INDCTR
+",,,
+BIRD_EX_VALUE__F_25.02.c_OL__TYP_ACCNTNG_ITM_63_INVSTMNT_PRPRTY_TKN_PSSSSN__HLD_SL_INDCTR,,GEN,FREEBIRD,Populate Held for sale indicator (HLD_SL_INDCTR) for the TYP_ACCNTNG_ITM_63_INVSTMNT_PRPRTY_TKN_PSSSSN slice in report F 25.02.c,HLD_SL_INDCTR,Populate Held for sale indicator (HLD_SL_INDCTR) for the TYP_ACCNTNG_ITM_63_INVSTMNT_PRPRTY_TKN_PSSSSN slice in report F 25.02.c,"	@lineage(dependencies={""INVSTMNT_PRPRTY_TKN_PSSSSN.HLD_SL_INDCTR""})
+	def HLD_SL_INDCTR(self):
+		return self.INVSTMNT_PRPRTY_TKN_PSSSSN.HLD_SL_INDCTR
+",,,
+BIRD_EX_VALUE__F_25.02.c_OL__TYP_ACCNTNG_ITM_63_INVSTMNT_PRPRTY_TKN_PSSSSN__GRSS_CRRYNG_AMNT_INTL_RCGNTN,,GEN,FREEBIRD,Populate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for the TYP_ACCNTNG_ITM_63_INVSTMNT_PRPRTY_TKN_PSSSSN slice in report F 25.02.c,GRSS_CRRYNG_AMNT_INTL_RCGNTN,Populate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for the TYP_ACCNTNG_ITM_63_INVSTMNT_PRPRTY_TKN_PSSSSN slice in report F 25.02.c,"	@lineage(dependencies={""INVSTMNT_PRPRTY_TKN_PSSSSN.GRSS_CRRYNG_AMNT_INTL_RCGNTN""})
+	def GRSS_CRRYNG_AMNT_INTL_RCGNTN(self):
+		return self.INVSTMNT_PRPRTY_TKN_PSSSSN.GRSS_CRRYNG_AMNT_INTL_RCGNTN
+",,,
+BIRD_EX_VALUE__F_25.02.c_OL__TYP_ACCNTNG_ITM_63_INVSTMNT_PRPRTY_TKN_PSSSSN__UNDR_CNSTRCTN_INDCTR,,GEN,FREEBIRD,Populate Under construction or development indicator (UNDR_CNSTRCTN_INDCTR) for the TYP_ACCNTNG_ITM_63_INVSTMNT_PRPRTY_TKN_PSSSSN slice in report F 25.02.c,UNDR_CNSTRCTN_INDCTR,Populate Under construction or development indicator (UNDR_CNSTRCTN_INDCTR) for the TYP_ACCNTNG_ITM_63_INVSTMNT_PRPRTY_TKN_PSSSSN slice in report F 25.02.c,"	@lineage(dependencies={""INVSTMNT_PRPRTY_TKN_PSSSSN.UNDR_CNSTRCTN_INDCTR""})
+	def UNDR_CNSTRCTN_INDCTR(self):
+		return self.INVSTMNT_PRPRTY_TKN_PSSSSN.UNDR_CNSTRCTN_INDCTR
+",,,
+BIRD_EX_VALUE__F_25.02.c_OL__TYP_ACCNTNG_ITM_63_INVSTMNT_PRPRTY_TKN_PSSSSN__INVSTMNT_PRPRTY_TKN_PSSSSN_TYP,,GEN,FREEBIRD,Populate Investment property taken into possession type (INVSTMNT_PRPRTY_TKN_PSSSSN_TYP) for the TYP_ACCNTNG_ITM_63_INVSTMNT_PRPRTY_TKN_PSSSSN slice in report F 25.02.c,INVSTMNT_PRPRTY_TKN_PSSSSN_TYP,Populate Investment property taken into possession type (INVSTMNT_PRPRTY_TKN_PSSSSN_TYP) for the TYP_ACCNTNG_ITM_63_INVSTMNT_PRPRTY_TKN_PSSSSN slice in report F 25.02.c,"	@lineage(dependencies={""INVSTMNT_PRPRTY_TKN_PSSSSN.INVSTMNT_PRPRTY_TKN_PSSSSN_TYP""})
+	def INVSTMNT_PRPRTY_TKN_PSSSSN_TYP(self):
+		return self.INVSTMNT_PRPRTY_TKN_PSSSSN.INVSTMNT_PRPRTY_TKN_PSSSSN_TYP
+",,,
+BIRD_EX_VALUE__F_25.02.c_OL__TYP_ACCNTNG_ITM_63_INVSTMNT_PRPRTY_TKN_PSSSSN__PLNNNG_PRMSSN_INDCTR,,GEN,FREEBIRD,Populate Planning permission for development indicator (PLNNNG_PRMSSN_INDCTR) for the TYP_ACCNTNG_ITM_63_INVSTMNT_PRPRTY_TKN_PSSSSN slice in report F 25.02.c,PLNNNG_PRMSSN_INDCTR,Populate Planning permission for development indicator (PLNNNG_PRMSSN_INDCTR) for the TYP_ACCNTNG_ITM_63_INVSTMNT_PRPRTY_TKN_PSSSSN slice in report F 25.02.c,"	@lineage(dependencies={""INVSTMNT_PRPRTY_TKN_PSSSSN.PLNNNG_PRMSSN_INDCTR""})
+	def PLNNNG_PRMSSN_INDCTR(self):
+		return self.INVSTMNT_PRPRTY_TKN_PSSSSN.PLNNNG_PRMSSN_INDCTR
+",,,
+BIRD_EX_VALUE__F_25.02.c_OL__TYP_ACCNTNG_ITM_64_INVSTMNT_PRPRTY_TKN_PSSSSN__HLD_SL_INDCTR,,GEN,FREEBIRD,Populate Held for sale indicator (HLD_SL_INDCTR) for the TYP_ACCNTNG_ITM_64_INVSTMNT_PRPRTY_TKN_PSSSSN slice in report F 25.02.c,HLD_SL_INDCTR,Populate Held for sale indicator (HLD_SL_INDCTR) for the TYP_ACCNTNG_ITM_64_INVSTMNT_PRPRTY_TKN_PSSSSN slice in report F 25.02.c,"	@lineage(dependencies={""INVSTMNT_PRPRTY_TKN_PSSSSN.HLD_SL_INDCTR""})
+	def HLD_SL_INDCTR(self):
+		return self.INVSTMNT_PRPRTY_TKN_PSSSSN.HLD_SL_INDCTR
+",,,
+BIRD_EX_VALUE__F_25.02.c_OL__TYP_ACCNTNG_ITM_64_INVSTMNT_PRPRTY_TKN_PSSSSN__GRSS_CRRYNG_AMNT_INTL_RCGNTN,,GEN,FREEBIRD,Populate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for the TYP_ACCNTNG_ITM_64_INVSTMNT_PRPRTY_TKN_PSSSSN slice in report F 25.02.c,GRSS_CRRYNG_AMNT_INTL_RCGNTN,Populate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for the TYP_ACCNTNG_ITM_64_INVSTMNT_PRPRTY_TKN_PSSSSN slice in report F 25.02.c,"	@lineage(dependencies={""INVSTMNT_PRPRTY_TKN_PSSSSN.GRSS_CRRYNG_AMNT_INTL_RCGNTN""})
+	def GRSS_CRRYNG_AMNT_INTL_RCGNTN(self):
+		return self.INVSTMNT_PRPRTY_TKN_PSSSSN.GRSS_CRRYNG_AMNT_INTL_RCGNTN
+",,,
+BIRD_EX_VALUE__F_25.02.c_OL__TYP_ACCNTNG_ITM_65_INSTRMNT_RL__CRRYNG_AMNT,,GEN,FREEBIRD,Populate Carrying amount (CRRYNG_AMNT) for the TYP_ACCNTNG_ITM_65_INSTRMNT_RL slice in report F 25.02.c,CRRYNG_AMNT,Populate Carrying amount (CRRYNG_AMNT) for the TYP_ACCNTNG_ITM_65_INSTRMNT_RL slice in report F 25.02.c,"	@lineage(dependencies={""INSTRMNT_RL.CRRYNG_AMNT""})
+	def CRRYNG_AMNT(self):
+		return self.INSTRMNT_RL.CRRYNG_AMNT
+",,,
+BIRD_EX_VALUE__F_25.02.c_OL__TYP_ACCNTNG_ITM_65_INSTRMNT_RL__HLD_SL_INDCTR,,GEN,FREEBIRD,Populate Held for sale indicator (HLD_SL_INDCTR) for the TYP_ACCNTNG_ITM_65_INSTRMNT_RL slice in report F 25.02.c,HLD_SL_INDCTR,Populate Held for sale indicator (HLD_SL_INDCTR) for the TYP_ACCNTNG_ITM_65_INSTRMNT_RL slice in report F 25.02.c,"	@lineage(dependencies={""INSTRMNT_RL.HLD_SL_INDCTR""})
+	def HLD_SL_INDCTR(self):
+		return self.INSTRMNT_RL.HLD_SL_INDCTR
+",,,
+BIRD_EX_VALUE__F_25.02.c_OL__TYP_ACCNTNG_ITM_65_INSTRMNT_RL__GRSS_CRRYNG_AMNT_INTL_RCGNTN,,GEN,FREEBIRD,Populate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for the TYP_ACCNTNG_ITM_65_INSTRMNT_RL slice in report F 25.02.c,GRSS_CRRYNG_AMNT_INTL_RCGNTN,Populate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for the TYP_ACCNTNG_ITM_65_INSTRMNT_RL slice in report F 25.02.c,"	@lineage(dependencies={""INSTRMNT_RL.GRSS_CRRYNG_AMNT_INTL_RCGNTN""})
+	def GRSS_CRRYNG_AMNT_INTL_RCGNTN(self):
+		return self.INSTRMNT_RL.GRSS_CRRYNG_AMNT_INTL_RCGNTN
+",,,
+BIRD_EX_VALUE__F_25.02.c_OL__TYP_ACCNTNG_ITM_65_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT__CRRYNG_AMNT,,GEN,FREEBIRD,Populate Carrying amount (CRRYNG_AMNT) for the TYP_ACCNTNG_ITM_65_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT slice in report F 25.02.c,CRRYNG_AMNT,Populate Carrying amount (CRRYNG_AMNT) for the TYP_ACCNTNG_ITM_65_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT slice in report F 25.02.c,"	@lineage(dependencies={""LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT.CRRYNG_AMNT""})
+	def CRRYNG_AMNT(self):
+		return self.LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT.CRRYNG_AMNT
+",,,
+BIRD_EX_VALUE__F_25.02.c_OL__TYP_ACCNTNG_ITM_1201_INSTRMNT_RL__CRRYNG_AMNT,,GEN,FREEBIRD,Populate Carrying amount (CRRYNG_AMNT) for the TYP_ACCNTNG_ITM_1201_INSTRMNT_RL slice in report F 25.02.c,CRRYNG_AMNT,Populate Carrying amount (CRRYNG_AMNT) for the TYP_ACCNTNG_ITM_1201_INSTRMNT_RL slice in report F 25.02.c,"	@lineage(dependencies={""INSTRMNT_RL.CRRYNG_AMNT""})
+	def CRRYNG_AMNT(self):
+		return self.INSTRMNT_RL.CRRYNG_AMNT
+",,,
+BIRD_EX_VALUE__F_25.02.c_OL__TYP_ACCNTNG_ITM_1201_INSTRMNT_RL__HLD_SL_INDCTR,,GEN,FREEBIRD,Populate Held for sale indicator (HLD_SL_INDCTR) for the TYP_ACCNTNG_ITM_1201_INSTRMNT_RL slice in report F 25.02.c,HLD_SL_INDCTR,Populate Held for sale indicator (HLD_SL_INDCTR) for the TYP_ACCNTNG_ITM_1201_INSTRMNT_RL slice in report F 25.02.c,"	@lineage(dependencies={""INSTRMNT_RL.HLD_SL_INDCTR""})
+	def HLD_SL_INDCTR(self):
+		return self.INSTRMNT_RL.HLD_SL_INDCTR
+",,,
+BIRD_EX_VALUE__F_25.02.c_OL__TYP_ACCNTNG_ITM_1201_INSTRMNT_RL__GRSS_CRRYNG_AMNT_INTL_RCGNTN,,GEN,FREEBIRD,Populate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for the TYP_ACCNTNG_ITM_1201_INSTRMNT_RL slice in report F 25.02.c,GRSS_CRRYNG_AMNT_INTL_RCGNTN,Populate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for the TYP_ACCNTNG_ITM_1201_INSTRMNT_RL slice in report F 25.02.c,"	@lineage(dependencies={""INSTRMNT_RL.GRSS_CRRYNG_AMNT_INTL_RCGNTN""})
+	def GRSS_CRRYNG_AMNT_INTL_RCGNTN(self):
+		return self.INSTRMNT_RL.GRSS_CRRYNG_AMNT_INTL_RCGNTN
+",,,
+BIRD_EX_VALUE__F_25.02.c_OL__TYP_ACCNTNG_ITM_1201_INVSTMNT_PRPRTY_TKN_PSSSSN__HLD_SL_INDCTR,,GEN,FREEBIRD,Populate Held for sale indicator (HLD_SL_INDCTR) for the TYP_ACCNTNG_ITM_1201_INVSTMNT_PRPRTY_TKN_PSSSSN slice in report F 25.02.c,HLD_SL_INDCTR,Populate Held for sale indicator (HLD_SL_INDCTR) for the TYP_ACCNTNG_ITM_1201_INVSTMNT_PRPRTY_TKN_PSSSSN slice in report F 25.02.c,"	@lineage(dependencies={""INVSTMNT_PRPRTY_TKN_PSSSSN.HLD_SL_INDCTR""})
+	def HLD_SL_INDCTR(self):
+		return self.INVSTMNT_PRPRTY_TKN_PSSSSN.HLD_SL_INDCTR
+",,,
+BIRD_EX_VALUE__F_25.02.c_OL__TYP_ACCNTNG_ITM_1201_INVSTMNT_PRPRTY_TKN_PSSSSN__GRSS_CRRYNG_AMNT_INTL_RCGNTN,,GEN,FREEBIRD,Populate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for the TYP_ACCNTNG_ITM_1201_INVSTMNT_PRPRTY_TKN_PSSSSN slice in report F 25.02.c,GRSS_CRRYNG_AMNT_INTL_RCGNTN,Populate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for the TYP_ACCNTNG_ITM_1201_INVSTMNT_PRPRTY_TKN_PSSSSN slice in report F 25.02.c,"	@lineage(dependencies={""INVSTMNT_PRPRTY_TKN_PSSSSN.GRSS_CRRYNG_AMNT_INTL_RCGNTN""})
+	def GRSS_CRRYNG_AMNT_INTL_RCGNTN(self):
+		return self.INVSTMNT_PRPRTY_TKN_PSSSSN.GRSS_CRRYNG_AMNT_INTL_RCGNTN
+",,,
+BIRD_EX_VALUE__F_25.02.c_OL__TYP_ACCNTNG_ITM_36_INSTRMNT_RL__CRRYNG_AMNT,,GEN,FREEBIRD,Populate Carrying amount (CRRYNG_AMNT) for the TYP_ACCNTNG_ITM_36_INSTRMNT_RL slice in report F 25.02.c,CRRYNG_AMNT,Populate Carrying amount (CRRYNG_AMNT) for the TYP_ACCNTNG_ITM_36_INSTRMNT_RL slice in report F 25.02.c,"	@lineage(dependencies={""INSTRMNT_RL.CRRYNG_AMNT""})
+	def CRRYNG_AMNT(self):
+		return self.INSTRMNT_RL.CRRYNG_AMNT
+",,,
+BIRD_EX_VALUE__F_25.02.c_OL__TYP_ACCNTNG_ITM_36_INSTRMNT_RL__HLD_SL_INDCTR,,GEN,FREEBIRD,Populate Held for sale indicator (HLD_SL_INDCTR) for the TYP_ACCNTNG_ITM_36_INSTRMNT_RL slice in report F 25.02.c,HLD_SL_INDCTR,Populate Held for sale indicator (HLD_SL_INDCTR) for the TYP_ACCNTNG_ITM_36_INSTRMNT_RL slice in report F 25.02.c,"	@lineage(dependencies={""INSTRMNT_RL.HLD_SL_INDCTR""})
+	def HLD_SL_INDCTR(self):
+		return self.INSTRMNT_RL.HLD_SL_INDCTR
+",,,
+BIRD_EX_VALUE__F_25.02.c_OL__TYP_ACCNTNG_ITM_36_INSTRMNT_RL__GRSS_CRRYNG_AMNT_INTL_RCGNTN,,GEN,FREEBIRD,Populate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for the TYP_ACCNTNG_ITM_36_INSTRMNT_RL slice in report F 25.02.c,GRSS_CRRYNG_AMNT_INTL_RCGNTN,Populate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for the TYP_ACCNTNG_ITM_36_INSTRMNT_RL slice in report F 25.02.c,"	@lineage(dependencies={""INSTRMNT_RL.GRSS_CRRYNG_AMNT_INTL_RCGNTN""})
+	def GRSS_CRRYNG_AMNT_INTL_RCGNTN(self):
+		return self.INSTRMNT_RL.GRSS_CRRYNG_AMNT_INTL_RCGNTN
+",,,
+BIRD_EX_VALUE__F_25.02.c_OL__TYP_ACCNTNG_ITM_36_INVSTMNT_PRPRTY_TKN_PSSSSN__HLD_SL_INDCTR,,GEN,FREEBIRD,Populate Held for sale indicator (HLD_SL_INDCTR) for the TYP_ACCNTNG_ITM_36_INVSTMNT_PRPRTY_TKN_PSSSSN slice in report F 25.02.c,HLD_SL_INDCTR,Populate Held for sale indicator (HLD_SL_INDCTR) for the TYP_ACCNTNG_ITM_36_INVSTMNT_PRPRTY_TKN_PSSSSN slice in report F 25.02.c,"	@lineage(dependencies={""INVSTMNT_PRPRTY_TKN_PSSSSN.HLD_SL_INDCTR""})
+	def HLD_SL_INDCTR(self):
+		return self.INVSTMNT_PRPRTY_TKN_PSSSSN.HLD_SL_INDCTR
+",,,
+BIRD_EX_VALUE__F_25.02.c_OL__TYP_ACCNTNG_ITM_36_INVSTMNT_PRPRTY_TKN_PSSSSN__GRSS_CRRYNG_AMNT_INTL_RCGNTN,,GEN,FREEBIRD,Populate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for the TYP_ACCNTNG_ITM_36_INVSTMNT_PRPRTY_TKN_PSSSSN slice in report F 25.02.c,GRSS_CRRYNG_AMNT_INTL_RCGNTN,Populate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for the TYP_ACCNTNG_ITM_36_INVSTMNT_PRPRTY_TKN_PSSSSN slice in report F 25.02.c,"	@lineage(dependencies={""INVSTMNT_PRPRTY_TKN_PSSSSN.GRSS_CRRYNG_AMNT_INTL_RCGNTN""})
+	def GRSS_CRRYNG_AMNT_INTL_RCGNTN(self):
+		return self.INVSTMNT_PRPRTY_TKN_PSSSSN.GRSS_CRRYNG_AMNT_INTL_RCGNTN
+",,,
+BIRD_EX_VALUE__F_25.02.c_OL__TYP_ACCNTNG_ITM_36_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT_TKN_PSSSN__GRSS_CRRYNG_AMNT_INTL_RCGNTN,,GEN,FREEBIRD,Populate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for the TYP_ACCNTNG_ITM_36_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT_TKN_PSSSN slice in report F 25.02.c,GRSS_CRRYNG_AMNT_INTL_RCGNTN,Populate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for the TYP_ACCNTNG_ITM_36_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT_TKN_PSSSN slice in report F 25.02.c,"	@lineage(dependencies={""LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT_TKN_PSSSN.GRSS_CRRYNG_AMNT_INTL_RCGNTN""})
+	def GRSS_CRRYNG_AMNT_INTL_RCGNTN(self):
+		return self.LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT_TKN_PSSSN.GRSS_CRRYNG_AMNT_INTL_RCGNTN
+",,,
+BIRD_EX_VALUE__F_25.02.c_OL__TYP_ACCNTNG_ITM_36_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT_TKN_PSSSN__HLD_SL_INDCTR,,GEN,FREEBIRD,Populate Held for sale indicator (HLD_SL_INDCTR) for the TYP_ACCNTNG_ITM_36_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT_TKN_PSSSN slice in report F 25.02.c,HLD_SL_INDCTR,Populate Held for sale indicator (HLD_SL_INDCTR) for the TYP_ACCNTNG_ITM_36_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT_TKN_PSSSN slice in report F 25.02.c,"	@lineage(dependencies={""LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN.HLD_SL_INDCTR""})
+	def HLD_SL_INDCTR(self):
+		return self.LNG_SHRT_BLNC_SHT_RCGNSD_SCRTY_PSTN.HLD_SL_INDCTR
+",,,
+BIRD_EX_AGGREGATE__F_25.02.c_R0010_C0150_OL__GRSS_CRRYNG_AMNT_INTL_RCGNTN,,GEN,FREEBIRD,"Aggregate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for datapoint row 0010, column 0150 (F 25.02.c)",metric_value,"Aggregate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for datapoint row 0010, column 0150 (F 25.02.c)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_62_INVSTMNT_PRPRTY_TKN_PSSSSN.GRSS_CRRYNG_AMNT_INTL_RCGNTN""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_25_02_c_OLs:
+			value = item.GRSS_CRRYNG_AMNT_INTL_RCGNTN()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_25.02.c_R0020_C0150_OL__GRSS_CRRYNG_AMNT_INTL_RCGNTN,,GEN,FREEBIRD,"Aggregate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for datapoint row 0020, column 0150 (F 25.02.c)",metric_value,"Aggregate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for datapoint row 0020, column 0150 (F 25.02.c)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_62_INVSTMNT_PRPRTY_TKN_PSSSSN.GRSS_CRRYNG_AMNT_INTL_RCGNTN""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_25_02_c_OLs:
+			value = item.GRSS_CRRYNG_AMNT_INTL_RCGNTN()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_25.02.c_R0030_C0150_OL__GRSS_CRRYNG_AMNT_INTL_RCGNTN,,GEN,FREEBIRD,"Aggregate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for datapoint row 0030, column 0150 (F 25.02.c)",metric_value,"Aggregate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for datapoint row 0030, column 0150 (F 25.02.c)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_63_INVSTMNT_PRPRTY_TKN_PSSSSN.GRSS_CRRYNG_AMNT_INTL_RCGNTN""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_25_02_c_OLs:
+			value = item.GRSS_CRRYNG_AMNT_INTL_RCGNTN()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_25.02.c_R0040_C0150_OL__GRSS_CRRYNG_AMNT_INTL_RCGNTN,,GEN,FREEBIRD,"Aggregate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for datapoint row 0040, column 0150 (F 25.02.c)",metric_value,"Aggregate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for datapoint row 0040, column 0150 (F 25.02.c)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_63_INVSTMNT_PRPRTY_TKN_PSSSSN.GRSS_CRRYNG_AMNT_INTL_RCGNTN""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_25_02_c_OLs:
+			value = item.GRSS_CRRYNG_AMNT_INTL_RCGNTN()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_25.02.c_R0050_C0150_OL__GRSS_CRRYNG_AMNT_INTL_RCGNTN,,GEN,FREEBIRD,"Aggregate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for datapoint row 0050, column 0150 (F 25.02.c)",metric_value,"Aggregate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for datapoint row 0050, column 0150 (F 25.02.c)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_63_INVSTMNT_PRPRTY_TKN_PSSSSN.GRSS_CRRYNG_AMNT_INTL_RCGNTN""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_25_02_c_OLs:
+			value = item.GRSS_CRRYNG_AMNT_INTL_RCGNTN()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_25.02.c_R0060_C0150_OL__GRSS_CRRYNG_AMNT_INTL_RCGNTN,,GEN,FREEBIRD,"Aggregate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for datapoint row 0060, column 0150 (F 25.02.c)",metric_value,"Aggregate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for datapoint row 0060, column 0150 (F 25.02.c)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_63_INVSTMNT_PRPRTY_TKN_PSSSSN.GRSS_CRRYNG_AMNT_INTL_RCGNTN""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_25_02_c_OLs:
+			value = item.GRSS_CRRYNG_AMNT_INTL_RCGNTN()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_25.02.c_R0070_C0150_OL__GRSS_CRRYNG_AMNT_INTL_RCGNTN,,GEN,FREEBIRD,"Aggregate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for datapoint row 0070, column 0150 (F 25.02.c)",metric_value,"Aggregate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for datapoint row 0070, column 0150 (F 25.02.c)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_63_INVSTMNT_PRPRTY_TKN_PSSSSN.GRSS_CRRYNG_AMNT_INTL_RCGNTN""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_25_02_c_OLs:
+			value = item.GRSS_CRRYNG_AMNT_INTL_RCGNTN()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_25.02.c_R0080_C0150_OL__GRSS_CRRYNG_AMNT_INTL_RCGNTN,,GEN,FREEBIRD,"Aggregate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for datapoint row 0080, column 0150 (F 25.02.c)",metric_value,"Aggregate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for datapoint row 0080, column 0150 (F 25.02.c)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_64_INVSTMNT_PRPRTY_TKN_PSSSSN.GRSS_CRRYNG_AMNT_INTL_RCGNTN""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_25_02_c_OLs:
+			value = item.GRSS_CRRYNG_AMNT_INTL_RCGNTN()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_25.02.c_R0090_C0150_OL__GRSS_CRRYNG_AMNT_INTL_RCGNTN,,GEN,FREEBIRD,"Aggregate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for datapoint row 0090, column 0150 (F 25.02.c)",metric_value,"Aggregate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for datapoint row 0090, column 0150 (F 25.02.c)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_65_INSTRMNT_RL.GRSS_CRRYNG_AMNT_INTL_RCGNTN""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_25_02_c_OLs:
+			value = item.GRSS_CRRYNG_AMNT_INTL_RCGNTN()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_25.02.c_R0090_C0160_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0090, column 0160 (F 25.02.c)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0090, column 0160 (F 25.02.c)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_65_INSTRMNT_RL.CRRYNG_AMNT"", ""TYP_ACCNTNG_ITM_65_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_25_02_c_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_25.02.c_R0100_C0150_OL__GRSS_CRRYNG_AMNT_INTL_RCGNTN,,GEN,FREEBIRD,"Aggregate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for datapoint row 0100, column 0150 (F 25.02.c)",metric_value,"Aggregate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for datapoint row 0100, column 0150 (F 25.02.c)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1201_INSTRMNT_RL.GRSS_CRRYNG_AMNT_INTL_RCGNTN"", ""TYP_ACCNTNG_ITM_1201_INVSTMNT_PRPRTY_TKN_PSSSSN.GRSS_CRRYNG_AMNT_INTL_RCGNTN""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_25_02_c_OLs:
+			value = item.GRSS_CRRYNG_AMNT_INTL_RCGNTN()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_25.02.c_R0100_C0160_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0100, column 0160 (F 25.02.c)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0100, column 0160 (F 25.02.c)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_1201_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_25_02_c_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_25.02.c_R0110_C0150_OL__GRSS_CRRYNG_AMNT_INTL_RCGNTN,,GEN,FREEBIRD,"Aggregate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for datapoint row 0110, column 0150 (F 25.02.c)",metric_value,"Aggregate Gross carrying amount at initial recognition (GRSS_CRRYNG_AMNT_INTL_RCGNTN) for datapoint row 0110, column 0150 (F 25.02.c)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_36_INSTRMNT_RL.GRSS_CRRYNG_AMNT_INTL_RCGNTN"", ""TYP_ACCNTNG_ITM_36_INVSTMNT_PRPRTY_TKN_PSSSSN.GRSS_CRRYNG_AMNT_INTL_RCGNTN"", ""TYP_ACCNTNG_ITM_36_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT_TKN_PSSSN.GRSS_CRRYNG_AMNT_INTL_RCGNTN""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_25_02_c_OLs:
+			value = item.GRSS_CRRYNG_AMNT_INTL_RCGNTN()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_25.02.c_R0110_C0160_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0110, column 0160 (F 25.02.c)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0110, column 0160 (F 25.02.c)","	@lineage(dependencies={""TYP_ACCNTNG_ITM_36_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_25_02_c_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
